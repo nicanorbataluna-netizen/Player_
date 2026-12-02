@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player — Own the Night. Break the Limits.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Desktop / Header Navigation -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <a href="#home" class="brand" data-route="home">
+          <img src="assets/icons/logo.svg" alt="Player Logo" class="brand-logo" />
+          <span class="brand-text">Play<span class="accent-cyan">er</span></span>
+        </a>
+        <nav class="desktop-nav" id="desktopNav">
+          <a href="#home" class="nav-link active" data-route="home">Home</a>
+          <a href="#browse" class="nav-link" data-route="browse">Browse</a>
+          <a href="#community" class="nav-link" data-route="community">Community</a>
+          <a href="#downloads" class="nav-link" data-route="downloads">
+            Downloads <span class="badge-pill" id="navDownloadBadge">2</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="topbar-center">
+        <div class="global-search">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="globalSearchInput" placeholder="Search games, anime, movies..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="viewport-preview-toggle" title="Preview 1440px Desktop vs 390px Mobile Frame">
+          <button class="frame-btn active" data-frame="auto">Responsive</button>
+          <button class="frame-btn" data-frame="1440">1440px</button>
+          <button class="frame-btn" data-frame="390">390px</button>
+        </div>
+        <button class="icon-btn" data-route="player" title="Open Video Player">▶</button>
+        <button class="icon-btn" data-route="settings" title="Settings">⚙</button>
+        <button class="profile-chip" data-route="profile" id="headerProfileBtn">
+          <img src="assets/images/avatar_user.svg" alt="User Avatar" />
+          <span id="headerUsername">AcePlayer</span>
+        </button>
+        <button class="btn btn-sm btn-outline" data-route="auth" id="headerAuthBtn">Sign In</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Mobile Drawer -->
+    <aside class="mobile-drawer" id="mobileDrawer">
+      <div class="drawer-header">
+        <span class="brand-text">Play<span class="accent-cyan">er</span></span>
+        <button class="icon-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#home" data-route="home">🏠 Home</a>
+        <a href="#browse" data-route="browse">🧭 Search &amp; Browse</a>
+        <a href="#game-detail" data-route="game-detail">🎮 Game Detail</a>
+        <a href="#anime-detail" data-route="anime-detail">🎬 Anime / Movie Detail</a>
+        <a href="#player" data-route="player">▶ Video Player &amp; Watch Party</a>
+        <a href="#downloads" data-route="downloads">⬇ Download Manager</a>
+        <a href="#community" data-route="community">💬 Community Hub</a>
+        <a href="#settings" data-route="settings">⚙ Settings</a>
+        <a href="#profile" data-route="profile">👤 Profile</a>
+        <a href="#auth" data-route="auth">🔐 Login / Sign Up</a>
+      </nav>
+    </aside>
+
+    <!-- Main Dynamic Page Stage (10 Pages x Desktop 1440px & Mobile 390px) -->
+    <main class="page-stage" id="pageStage"></main>
+
+    <!-- Persistent Floating Mini-Player Overlay -->
+    <div class="floating-mini-player" id="floatingMiniPlayer" aria-label="Floating Mini Player">
+      <div class="mini-player-header">
+        <span class="mini-badge">● LIVE STREAM</span>
+        <div class="mini-window-controls">
+          <button id="miniExpandBtn" title="Open Full Player">⤢</button>
+          <button id="miniMinimizeBtn" title="Minimize">_</button>
+          <button id="miniCloseBtn" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="mini-player-body" id="miniPlayerBody">
+        <div class="mini-thumb" id="miniThumb">
+          <img src="assets/images/anime_moonfall.svg" alt="Mini Player Cover" id="miniCoverImg" />
+          <div class="mini-wave"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mini-info">
+          <h4 id="miniTitle">Moonfall Academy — Ep. 12</h4>
+          <p id="miniSubtitle">1080p • Watch Party (4 watching)</p>
+          <div class="mini-progress-track">
+            <div class="mini-progress-fill" id="miniProgressFill" style="width: 42%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-player-controls">
+        <button id="miniPrevBtn" title="Previous">⏮</button>
+        <button id="miniPlayPauseBtn" class="mini-play-btn" title="Play/Pause">⏸</button>
+        <button id="miniNextBtn" title="Next">⏭</button>
+        <span class="mini-dl-indicator" id="miniDlIndicator" title="Background Download Active">⬇ 68%</span>
+      </div>
+    </div>
+
+    <!-- Bottom Mobile Tab Bar (390px Mobile Experience) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+      <button class="bottom-tab active" data-route="home"><span>🏠</span><small>Home</small></button>
+      <button class="bottom-tab" data-route="browse"><span>🔍</span><small>Browse</small></button>
+      <button class="bottom-tab" data-route="player"><span>▶</span><small>Watch</small></button>
+      <button class="bottom-tab" data-route="downloads"><span>⬇</span><small>Downloads</small></button>
+      <button class="bottom-tab" data-route="profile"><span>👤</span><small>Profile</small></button>
+    </nav>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/downloads.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

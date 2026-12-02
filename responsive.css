@@ -1,0 +1,158 @@
+/* Responsive Layout Rules — Purpose-built 390px Mobile Experience & 1440px Desktop Frame */
+
+@media (max-width: 1220px) {
+  .desktop-nav, .global-search {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .player-workspace, .detail-layout, .community-grid, .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shared Mobile Styles for <= 640px AND explicit 390px Preview Frame */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 12px;
+    height: 60px;
+  }
+  .viewport-preview-toggle, #headerUsername {
+    display: none;
+  }
+  .page-stage {
+    padding: 16px 12px 96px 12px;
+    gap: 24px;
+  }
+  .hero-banner {
+    min-height: 290px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .hero-title {
+    font-size: 1.65rem;
+  }
+  .cards-grid, .cards-grid-3, .crossover-grid, .settings-grid {
+    grid-template-columns: 1fr;
+  }
+  .crossover-pair {
+    grid-template-columns: 1fr;
+  }
+  .crossover-link-badge {
+    margin: 0 auto;
+  }
+  .download-item {
+    grid-template-columns: 1fr;
+  }
+  .screenshots-row {
+    grid-template-columns: 1fr;
+  }
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(9, 9, 15, 0.96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-subtle);
+    z-index: 260;
+  }
+  .bottom-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .bottom-tab.active {
+    color: var(--accent-cyan);
+  }
+  .floating-mini-player {
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    width: auto;
+  }
+}
+
+/* Explicit 390px Mobile Frame Preview Simulation on Desktop Screens */
+body.preview-390 .desktop-nav,
+body.preview-390 .global-search,
+body.preview-390 #headerUsername {
+  display: none;
+}
+
+body.preview-390 .mobile-menu-btn {
+  display: inline-flex;
+}
+
+body.preview-390 .topbar {
+  padding: 0 12px;
+  height: 60px;
+}
+
+body.preview-390 .frame-btn[data-frame="auto"] {
+  display: none;
+}
+
+body.preview-390 .page-stage {
+  padding: 16px 12px 96px 12px;
+  gap: 20px;
+}
+
+body.preview-390 .hero-banner {
+  min-height: 270px;
+  padding: 18px;
+}
+
+body.preview-390 .hero-title {
+  font-size: 1.55rem;
+}
+
+body.preview-390 .cards-grid,
+body.preview-390 .cards-grid-3,
+body.preview-390 .crossover-grid,
+body.preview-390 .player-workspace,
+body.preview-390 .detail-layout,
+body.preview-390 .community-grid,
+body.preview-390 .auth-wrapper,
+body.preview-390 .settings-grid,
+body.preview-390 .crossover-pair,
+body.preview-390 .download-item,
+body.preview-390 .screenshots-row {
+  grid-template-columns: 1fr;
+}
+
+body.preview-390 .crossover-link-badge {
+  margin: 0 auto;
+}
+
+body.preview-390 .mobile-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: sticky;
+  bottom: 0;
+  height: 64px;
+  background: rgba(9, 9, 15, 0.96);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 260;
+}
+
+body.preview-390 .floating-mini-player {
+  position: sticky;
+  left: 10px;
+  right: 10px;
+  bottom: 68px;
+  width: calc(100% - 20px);
+  margin: 0 10px;
+}
